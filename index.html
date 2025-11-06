@@ -1,0 +1,291 @@
+<html>
+  <head>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>  
+    <meta charset="UTF-8">
+    
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+<title>e-CHECK-IN</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HNV8BGYG71"></script>
+    
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HNV8BGYG71');
+</script>
+      <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HXJLD');</script>
+<!-- End Google Tag Manager -->
+
+  <script>
+  var data;
+function check(){
+   
+  var c= $('#txt-sdt').val();
+  if (c!="") {
+    $('.loading').show();
+
+    $.ajax({url: "https://script.google.com/macros/s/AKfycbya0AL3mED6cYguZQiXfu76vk5CPsT8E-v78LpxypJZgiFsjsPYACoIQVsr3lo5TOth/exec?sk=SPRINGFEST-HCM&id=" + c, success:    function(result){
+   data =JSON.parse(JSON.stringify(result));
+      //var $div1 = jQuery("<div id='div1' style='display:none'>"+result+"</div>");
+      //jQuery("body").append($div1);
+      console.log(data.length);
+      if(data.length>0) {
+        $('.loading').hide();
+        
+        try {
+        $('.tdma').text(data[5]);
+             $('.tdten').text(data[1] + " " + data[2]);
+             $('.tdnhom').text(data[7]);
+            $('.tdhan').text(data[6] );
+           $('.tdho').text(data[8] );
+             $('.tdlocker').text(data[9] );
+  
+          $('#check-detail').css('display','flex');
+          $('#loginform').hide();
+          $('#checkout').focus();
+     } catch {
+       
+    }
+      } else {
+       $('#txt-sdt').focus();
+        $('#txt-sdt').val('');
+        $('.loading').hide();
+      }
+     
+  }});
+     }
+  $('#txt-sdt').val('');
+  }
+       function checkout() {
+         $('#txt-sdt').val('');
+         
+         $('#check-detail').hide();
+          
+   $('#loginform').show();
+         $('#txt-sdt').focus();
+       }
+
+  $(window).focus(function() {
+  $('#txt-sdt').focus();
+});
+
+ $(document).ready(function(){
+   //loadthongtin();
+   $('#txt-sdt').keyup(function ()  {
+                    if($("#txt-sdt").val().length >= 6) {
+                      check();
+                    }
+   });
+
+});
+  //alert(21);
+  </script>
+  <style>
+    .main {
+      background:url(https://drive.google.com/thumbnail?id=195-lJrOhGgoU_kJZpb-tjxOY5j5AoMgp&sz=w1920);background-repeat:no-repeat;    background-size: cover; 
+     background-position:center top;
+    }
+    .logo {
+      margin:auto;
+    }
+    .main {
+      width:100vw;height:100vh;position:relative;margin:auto;
+      max-height:100vh; overflow:hidden;background-position:center top;
+    }
+    .importantRule { font-size: 13px !important; padding: 10px 5px;    color: #daffd0;}
+
+@font-face {
+  font-family: checkin;
+  src: url('Regular.otf') format('opentype');
+}
+    @font-face {
+  font-family: checkin;
+      font-weight:bold;
+  src: url('Bold.otf') format('opentype');
+}
+    @font-face {
+  font-family: checkinlight;
+      font-weight:50;
+  src: url('VI_BMWtypeNextLatin-Light.otf') format('opentype');
+}
+        @font-face {
+  font-family: checkin;
+      font-weight:10;
+  src: url('Thin.otf') format('opentype');
+}
+   * {
+      color:white;
+      font-family:checkin;
+     font-weight:100;
+    }
+    body {
+          padding: 0;
+    margin: 0;
+  /*   overflow:hidden;*/
+    }
+    @media only screen and (max-width: 600px) {
+      .main {
+        width:100vw !important;
+        height:100vh !important;
+        max-height: 100vh !important;
+       /* max-height: calc (100vw / 9 * 20) !important;*/
+      }
+      .logo h1 {
+        font-size:16pt  !important;
+      }
+         .logo h2 {
+        font-size:9pt  !important;
+      }
+      .logo1 img {
+        width:120px !important;
+        top:20px !important;left:20px !important;
+      }
+      .logo {
+        top:110px !important;
+      }
+   
+      .h1-stt h1 {
+        font-size:60pt;
+      }
+        .h2-title h1 {
+        font-size:16pt  !important;
+          font-weight:bold  !important;
+      } 
+       
+      .h1-name input {
+        font-size:13pt !important;
+        width:40% !important;
+      }
+}
+    .h1-stt h1{
+      margin: 0;font-weight: bold;    font-size: 70pt;
+    }
+    #loginform {
+      position: relative;
+    width: 100%;
+    padding: 30 0;
+    border-radius: 20px;
+   
+    }
+    .loading {
+      text-align:center;
+      font-size:10pt;
+      display:none;
+    }
+    tr {
+      border:0;
+    }
+    td, th {
+padding: 0px 10px 0px 10px;
+      margin-top:10px;
+    text-align: left;
+    color: black;
+    font-size: 16pt;
+    border: 0;
+    }
+    th {
+          width: 35%;
+    }
+    td {
+      border: 1px solid; border-color: #9e9e9e;
+    }
+    th span { color: #9e9e9e; font-style: normal; font-size: 12pt;}
+  </style>
+    <script src='https://thacolink.herokuapp.com/socket.io/socket.io.js'></script>
+    <script>
+      
+     const socket = io("https://thacolink.herokuapp.com/", {
+                  withCredentials: true,
+                  extraHeaders: {
+                    "my-custom-header": "abcd"
+                  }
+                });
+             socket.on('id giaoxe', function(msg){
+             localStorage.setItem('myid',msg);
+               jQuery('.myid').text(msg);
+             console.log(msg + ' connected');
+	});   
+           socket.on('change giaoxe', function(msg){
+             if (msg[0]=='checkin') {
+               $('#txt-sdt').val(msg[1]);
+              check();
+             }
+           });
+    </script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HXJLD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class='main' style=''>
+  
+  
+  <div id=loginform style='margin-top: 47vh;'>
+<div class='h1-name' style='width: 30vw;text-align: center;  text-transform:uppercase;font-size: 11pt;margin:auto;display: flex; flex-direction: row-reverse;'>
+  <input type="text" id='txt-sdt' autofocus style="width: 100%;padding: 10px;text-align: left;color: rgb(28, 105, 212);border-radius: 50px;font-size: 20pt; padding-left:20px;" placeholder='Check-in Code'>
+  <span id ='checkin' style='background-color: #0066b0;position:absolute;width:50px;height:50px;color:white;margin: 5px 6px 6px 6px;float: right;font-size: 20pt;border-radius: 50%;line-height: 50px;' autocomplete="off" onclick='check()'>➜</span>
+
+  </div>
+ 
+ 
+
+  
+  <div class='loading' style='text-align:center;display:none;color:black; '><h2>ĐANG KIỂM TRA...</h2></div>
+   <div style='text-align:center;display:none' class='check' />
+  </div>
+
+
+</div>
+</div>
+    <div id='check-detail' style='width:100vw;height:100vh;position:absolute;top: 0;background: white;display:flex;;background-repeat:no-repeat;    background-size: cover; 
+     background-position:center top;display:none;overflow:hidden'>
+      <div style="width:50%;height:100%;background:url(https://drive.google.com/thumbnail?id=1VaH_fgUGZV9lFPImKagA-yoS69lv1lHL&sz=w1000);background-size: auto 100%;">
+        
+      </div>
+       <div class='div-detail' style='width: 50%;text-align: center;margin: 0;padding-top: 10px;font-size: 13pt;display:flex;padding-top: 120px'>
+<table style='margin:auto;width:95%' cellspacing=20>
+  <tr><th>Golfer<br><span>Participant</span></th><td class='tdten'></td></tr>
+    <tr><th>Mã VGA<br><span>VGA Code</span></th><td class='tdma'></td></tr>
+
+    <tr><th>Số Handicap<br><span>Handicap Number</span></th><td  class='tdhan'></td></tr>
+    <tr><th>Nhóm Đấu<br><span>Golf Flight
+</span></th><td  class='tdnhom'></td></tr>
+
+    <tr><th>Hố Xuất Phát<br><span>Tee-Off Hole
+</span></th><td  class='tdho'></td></tr>
+  <tr><th>Số Locker<br><span>Locker Number
+</span></th><td  class='tdlocker'></td></tr>
+  <tr><th colspan=2 style='padding: 100px 0 0 0;'>    <span  tabindex="0"  id='checkout' style='background-color: #0066b0;width:50px;height:50px;color:white;float: right;font-size: 20pt;border-radius: 50%;line-height: 50px;font-style: normal;text-align: center;' onclick='checkout()'>➜</span>
+  </th></tr>
+  </table>
+    </div>
+  </div>
+<div class=myid style='position:fixed;bottom:10px;left:10px;color: #7d7d7d;'></div>
+</body>
+<script>
+  
+  var input = document.getElementById("txt-sdt");
+var inputx = document.getElementById("check-detail");
+// Execute a function when the user presses a key on the keyboard
+input.addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    document.getElementById("checkin").click();
+  }
+});
+  inputx.addEventListener("keydown", function(event) {
+  if (event.key !== "Enter") {
+    event.preventDefault();
+  } else {
+  document.getElementById("checkout").click();
+  }
+});
+    </script>
+</html>
